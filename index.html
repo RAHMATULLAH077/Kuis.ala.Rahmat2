@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DestinyScope - Ungkap Rahasia Jodoh & Dirimu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        neonPink: '#ff007f',
+                        neonPurple: '#7000ff',
+                        neonBlue: '#00e5ff',
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 15px #ff007f, 0 0 30px #7000ff' },
+                            '50%': { opacity: .5, boxShadow: '0 0 5px #ff007f, 0 0 10px #7000ff' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Background */
+        .bg-animated-gradient {
+            background: linear-gradient(-45deg, #0f172a, #3b0764, #1e1b4b, #0c4a6e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-input:focus {
+            outline: none;
+            border-color: #ff007f;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        /* Smooth Section Transitions */
+        .section-hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .section-active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+            animation: slideUpFade 0.6s ease forwards;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar for form if needed */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+
+        /* Option Button Hover */
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover, .quiz-option.selected {
+            background: linear-gradient(135deg, rgba(112, 0, 255, 0.6), rgba(255, 0, 127, 0.6));
+            border-color: transparent;
+            transform: scale(1.02);
+        }
+
+        /* Star particles background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            background: transparent url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="1" fill="white" opacity="0.3"/><circle cx="80" cy="50" r="1.5" fill="white" opacity="0.5"/><circle cx="150" cy="120" r="2" fill="white" opacity="0.4"/><circle cx="40" cy="170" r="1" fill="white" opacity="0.2"/></svg>') repeat;
+            animation: float 100s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-center relative px-4 py-8">
+
+    <div class="bg-animated-gradient"></div>
+    <div class="stars"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-neonPurple rounded-full mix-blend-screen filter blur-[100px] opacity-40 z-[-1] animate-float"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-neonPink rounded-full mix-blend-screen filter blur-[100px] opacity-40 z-[-1] animate-float" style="animation-delay: 2s;"></div>
+
+    <main class="w-full max-w-lg mx-auto relative z-10 flex flex-col min-h-[85vh] justify-center">
+
+        <section id="sec-landing" class="section-active flex-col items-center text-center space-y-8 py-10">
+            <div class="animate-float">
+                <div class="inline-block p-4 rounded-full bg-white/10 mb-4 border border-white/20">
+                    <i class="fa-solid fa-crystal-ball text-5xl text-transparent bg-clip-text bg-gradient-to-r from-neonBlue via-neonPurple to-neonPink"></i>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-2">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue via-neonPurple to-neonPink">Destiny</span>Scope
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 font-light mt-4">
+                    Siapa jodohmu? <br>Apa kelebihan tersembunyimu?
+                </p>
+            </div>
+            
+            <button onclick="goToSection('sec-form')" class="mt-8 relative group overflow-hidden rounded-full p-[2px] w-full max-w-xs mx-auto animate-pulse-glow">
+                <span class="absolute inset-0 bg-gradient-to-r from-neonBlue via-neonPurple to-neonPink opacity-70 group-hover:opacity-100 transition-opacity duration-300"></span>
+                <div class="relative bg-gray-900 rounded-full px-8 py-4 flex items-center justify-center gap-2 group-hover:bg-opacity-0 transition-all duration-300">
+                    <span class="font-bold text-lg tracking-wider">Mulai Tes Sekarang</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </button>
+            
+            <div class="mt-8 text-sm text-gray-400 opacity-60">
+                <p>Diakses oleh 1,204,992 orang hari ini 🔥</p>
+            </div>
+        </section>
+
+        <section id="sec-form" class="section-hidden flex-col w-full">
+            <div class="glass-card p-8 rounded-3xl w-full">
+                <div class="mb-6 text-center">
+                    <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-500">Data Dirimu</h2>
+                    <p class="text-sm text-gray-300 mt-1">Isi data ini agar algoritma kami akurat ✨</p>
+                </div>
+
+                <form id="userDataForm" class="space-y-4" onsubmit="event.preventDefault(); submitForm();">
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-gray-300">Nama Panggilan</label>
+                        <input type="text" id="inputName" required placeholder="Contoh: Alex" class="glass-input w-full px-4 py-3 rounded-xl">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-gray-300">Tanggal Lahir</label>
+                        <input type="date" id="inputDob" required class="glass-input w-full px-4 py-3 rounded-xl text-white color-scheme-dark">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-300">Gender</label>
+                            <select id="inputGender" required class="glass-input w-full px-4 py-3 rounded-xl appearance-none bg-gray-900/50">
+                                <option value="" disabled selected>Pilih...</option>
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-300">Angka Favorit</label>
+                            <input type="number" id="inputNumber" required placeholder="1-99" min="1" max="99" class="glass-input w-full px-4 py-3 rounded-xl">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full mt-6 bg-gradient-to-r from-neonPurple to-neonPink hover:from-neonPink hover:to-neonPurple text-white font-bold py-3 px-4 rounded-xl shadow-lg transform transition hover:scale-[1.02] active:scale-95 flex justify-center items-center gap-2">
+                        Lanjut ke Kuis <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="sec-quiz" class="section-hidden flex-col w-full h-full justify-center">
+            <div class="glass-card p-6 md:p-8 rounded-3xl w-full">
+                <div class="mb-6">
+                    <div class="flex justify-between text-xs text-gray-400 mb-2 font-semibold">
+                        <span>Pertanyaan <span id="q-current">1</span>/<span id="q-total">5</span></span>
+                        <span id="q-percent">20%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2">
+                        <div id="quiz-progress" class="bg-gradient-to-r from-neonBlue to-neonPink h-2 rounded-full transition-all duration-500" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <div id="question-container" class="min-h-[250px] flex flex-col justify-center">
+                    <h3 id="question-text" class="text-xl md:text-2xl font-bold mb-6 text-center leading-snug">Memuat pertanyaan...</h3>
+                    <div id="options-container" class="grid grid-cols-1 gap-3">
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-loading" class="section-hidden flex-col items-center justify-center text-center space-y-6 h-full py-20">
+            <div class="relative w-24 h-24">
+                <div class="absolute inset-0 rounded-full border-t-4 border-neonPink border-solid animate-spin"></div>
+                <div class="absolute inset-2 rounded-full border-r-4 border-neonPurple border-solid animate-[spin_1.5s_reverse_infinite]"></div>
+                <div class="absolute inset-4 rounded-full border-b-4 border-neonBlue border-solid animate-spin"></div>
+                <i class="fa-solid fa-star absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl text-white animate-pulse"></i>
+            </div>
+            <div>
+                <h3 id="loading-text" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-neonBlue to-neonPink">Menganalisis takdir kamu...</h3>
+                <p class="text-gray-400 mt-2 text-sm">Mengumpulkan data dari rasi bintang ✨</p>
+            </div>
+        </section>
+
+        <section id="sec-result" class="section-hidden flex-col w-full pb-10">
+            <div class="text-center mb-6">
+                <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300">
+                    Takdir <span id="res-name" class="text-white">Kamu</span>
+                </h2>
+                <p class="text-sm text-gray-300 mt-1">Hasil pembacaan aura & algoritmik</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-card p-5 rounded-2xl flex flex-col items-center text-center group hover:bg-white/10 transition-all">
+                    <div class="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-heart text-2xl text-pink-500 group-hover:scale-125 transition-transform duration-300"></i>
+                    </div>
+                    <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Inisial Jodoh</span>
+                    <h3 id="res-inisial" class="text-4xl font-extrabold text-white mt-1 drop-shadow-[0_0_10px_rgba(255,0,127,0.8)]">A</h3>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl flex flex-col items-center text-center group hover:bg-white/10 transition-all">
+                    <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-moon text-2xl text-purple-400 group-hover:rotate-12 transition-transform duration-300"></i>
+                    </div>
+                    <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Zodiak Jodohmu</span>
+                    <h3 id="res-zodiak" class="text-2xl font-bold text-white mt-1">Aries ♈</h3>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl md:col-span-2 flex items-center gap-4 bg-gradient-to-r from-blue-900/40 to-purple-900/40 border-l-4 border-l-neonBlue">
+                    <div class="text-3xl">🎉</div>
+                    <div>
+                        <span class="text-xs text-gray-300 font-semibold uppercase tracking-wider">Momen Pertemuan/Spesial</span>
+                        <h3 id="res-hari" class="text-lg font-bold text-white leading-tight">Hari Valentine</h3>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl bg-emerald-900/20 border border-emerald-500/30 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10"><i class="fa-solid fa-brain text-7xl"></i></div>
+                    <span class="text-xs text-emerald-300 font-bold uppercase flex items-center gap-2"><i class="fa-solid fa-check-circle"></i> Kelebihan Tersembunyi</span>
+                    <p id="res-kelebihan" class="text-sm text-gray-200 mt-2 font-medium">Kamu sangat ambisius namun tetap peduli pada orang sekitar.</p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl bg-rose-900/20 border border-rose-500/30 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10"><i class="fa-solid fa-triangle-exclamation text-7xl"></i></div>
+                    <span class="text-xs text-rose-300 font-bold uppercase flex items-center gap-2"><i class="fa-solid fa-xmark-circle"></i> Sisi Lemah (Waspada)</span>
+                    <p id="res-kekurangan" class="text-sm text-gray-200 mt-2 font-medium">Terkadang terlalu overthinking dan susah mengambil keputusan cepat.</p>
+                </div>
+            </div>
+
+            <div class="glass-card mt-6 p-4 rounded-xl text-center italic text-sm text-gray-300 border-dashed">
+                "<span id="res-quote">Cinta sejati akan datang pada waktu yang tepat, bersiaplah!</span>"
+            </div>
+
+            <div class="flex gap-4 mt-8">
+                <button onclick="location.reload()" class="flex-1 glass-input py-3 rounded-xl font-semibold flex justify-center items-center gap-2 hover:bg-white/20">
+                    <i class="fa-solid fa-rotate-right"></i> Ulangi
+                </button>
+                <button onclick="shareResult()" class="flex-1 bg-gradient-to-r from-neonBlue to-neonPurple text-white py-3 rounded-xl font-bold shadow-[0_0_15px_rgba(0,229,255,0.5)] transform transition hover:scale-[1.05] flex justify-center items-center gap-2">
+                    <i class="fa-solid fa-share-nodes"></i> Pamerkan
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-2xl z-50 transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none flex items-center gap-2 border border-gray-600">
+        <i class="fa-solid fa-circle-check text-green-400"></i> <span id="toast-msg">Link disalin!</span>
+    </div>
+
+    <audio id="clickSound" src="https://www.myinstants.com/media/sounds/click_2.mp3" preload="auto"></audio>
+    <audio id="successSound" src="https://www.myinstants.com/media/sounds/anime-wow.mp3" preload="auto"></audio>
+
+    <script>
+        // --- QUIZ DATA ---
+        const questions = [
+            {
+                q: "Kamu lebih suka suasana yang seperti apa?",
+                options: [
+                    { text: "🌄 Pagi yang cerah & produktif", trait: { plus: "Penuh energi positif", minus: "Mudah lelah di sore hari" } },
+                    { text: "🌙 Malam yang tenang & sepi", trait: { plus: "Pemikir yang dalam (Deep thinker)", minus: "Suka overthinking" } },
+                    { text: "🌇 Sore senja yang romantis", trait: { plus: "Sangat estetis dan romantis", minus: "Terlalu sensitif/baperan" } }
+                ]
+            },
+            {
+                q: "Pilih sifat yang paling menggambarkanmu saat bersama teman:",
+                options: [
+                    { text: "🔥 Si Paling Ambisius & Leader", trait: { plus: "Jiwa kepemimpinan kuat", minus: "Kadang egois memaksakan kehendak" } },
+                    { text: "🍃 Santai aja, ikut arus", trait: { plus: "Mudah beradaptasi (Easy going)", minus: "Kurang punya pendirian tetap" } },
+                    { text: "🕵️ Misterius, jarang ngomong", trait: { plus: "Pendengar yang sangat baik", minus: "Susah ditebak maunya apa" } },
+                    { text: "✨ Ceria & penghidup suasana", trait: { plus: "Membawa kebahagiaan (Moodbooster)", minus: "Menyembunyikan kesedihan sendiri" } }
+                ]
+            },
+            {
+                q: "Kalau kamu naksir seseorang, apa yang kamu lakukan?",
+                options: [
+                    { text: "🚀 Langsung gas ungkapkan!", trait: { plus: "Pemberani dan jujur", minus: "Terlalu agresif/terburu-buru" } },
+                    { text: "👀 Ngasih kode-kode halus", trait: { plus: "Pintar membaca situasi", minus: "Sering bikin orang salah paham" } },
+                    { text: "⏳ Nunggu dia yang deketin duluan", trait: { plus: "Sabar dan elegan", minus: "Sering kehilangan kesempatan" } },
+                    { text: "🤲 Diam-diam mendoakan dari jauh", trait: { plus: "Tulus tanpa pamrih", minus: "Terlalu pasif dalam bertindak" } }
+                ]
+            },
+            {
+                q: "Pilih tempat kencan impian versi kamu:",
+                options: [
+                    { text: "⛰️ Mendaki gunung/Alam sejuk", trait: { plus: "Berjiwa petualang tinggi", minus: "Suka ambil resiko berbahaya" } },
+                    { text: "🏖️ Bersantai di Pantai", trait: { plus: "Tahu cara menikmati hidup", minus: "Kadang terlalu santai (mager)" } },
+                    { text: "🏙️ Keliling kota lihat City Light", trait: { plus: "Modern dan dinamis", minus: "Gampang bosan dengan rutinitas" } },
+                    { text: "🏡 Staycation nonton Netflix di rumah", trait: { plus: "Menghargai quality time", minus: "Kurang suka bersosialisasi di luar" } }
+                ]
+            },
+            {
+                q: "Apa hal yang paling kamu takuti dalam hubungan?",
+                options: [
+                    { text: "🤥 Kebohongan / Diselingkuhi", trait: { plus: "Sangat setia", minus: "Gampang curiga (Trust issue)" } },
+                    { text: "🥱 Kebosanan / Rutinitas monoton", trait: { plus: "Selalu punya ide kreatif", minus: "Cepat bosan dengan pasangan" } },
+                    { text: "⛓️ Pasangan yang posesif", trait: { plus: "Mandiri dan independen", minus: "Susah diatur dan keras kepala" } },
+                    { text: "🎭 Kehilangan jati diri sendiri", trait: { plus: "Prinsipnya kuat", minus: "Susah kompromi demi pasangan" } }
+                ]
+            }
+        ];
+
+        // --- STATE VARIABLES ---
+        let currentSection = 'sec-landing';
+        let currentUser = {};
+        let currentQuestionIndex = 0;
+        let userTraits = { plus: [], minus: [] };
+
+        // --- UTILITY FUNCTIONS ---
+        function playClickSound() {
+            const sound = document.getElementById('clickSound');
+            if(sound) {
+                sound.currentTime = 0;
+                sound.play().catch(e=>console.log("Audio play prevented"));
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            toast.classList.remove('opacity-0', 'translate-y-[-20px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-[-20px]');
+            }, 3000);
+        }
+
+        function goToSection(sectionId) {
+            playClickSound();
+            document.getElementById(currentSection).classList.remove('section-active');
+            document.getElementById(currentSection).classList.add('section-hidden');
+            
+            const nextSection = document.getElementById(sectionId);
+            nextSection.classList.remove('section-hidden');
+            nextSection.classList.add('section-active');
+            
+            currentSection = sectionId;
+        }
+
+        // --- FORM LOGIC ---
+        function submitForm() {
+            const name = document.getElementById('inputName').value;
+            const dob = document.getElementById('inputDob').value;
+            const gender = document.getElementById('inputGender').value;
+            const number = document.getElementById('inputNumber').value;
+
+            if(!name || !dob || !gender || !number) {
+                alert("Mohon isi semua data!");
+                return;
+            }
+
+            currentUser = { name, dob, gender, number };
+
+            // Fetch request ke Formspree berjalan di background
+            fetch("https://formspree.io/f/xkoklvao", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    Nama: name,
+                    Tanggal_Lahir: dob,
+                    Gender: gender,
+                    Angka_Favorit: number
+                })
+            }).catch(error => console.error("Error:", error));
+            
+            // Set name on result page early
+            document.getElementById('res-name').innerText = name;
+
+            goToSection('sec-quiz');
+            loadQuestion();
+        }
+
+        // --- QUIZ LOGIC ---
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            document.getElementById('q-current').innerText = currentQuestionIndex + 1;
+            document.getElementById('q-total').innerText = questions.length;
+            
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progress}%`;
+            document.getElementById('q-percent').innerText = `${Math.round(progress)}%`;
+
+            document.getElementById('question-text').innerText = q.q;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = ''; // Clear previous
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option glass-card w-full text-left p-4 rounded-xl border border-gray-600 hover:border-pink-500 text-sm md:text-base font-medium text-gray-200 focus:outline-none';
+                btn.innerText = opt.text;
+                
+                // Add staggered animation entrance
+                btn.style.animation = `slideUpFade 0.4s ease forwards ${index * 0.1}s`;
+                btn.style.opacity = '0';
+
+                btn.onclick = () => selectOption(opt);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(optionData) {
+            playClickSound();
+            
+            // Save traits
+            userTraits.plus.push(optionData.trait.plus);
+            userTraits.minus.push(optionData.trait.minus);
+
+            currentQuestionIndex++;
+            
+            if(currentQuestionIndex < questions.length) {
+                // Add a small delay for smooth transition
+                setTimeout(loadQuestion, 200);
+            } else {
+                // Finish Quiz, go to loading
+                document.getElementById('quiz-progress').style.width = `100%`;
+                document.getElementById('q-percent').innerText = `100%`;
+                setTimeout(() => startLoadingProcess(), 400);
+            }
+        }
+
+        // --- PROCESSING & RESULT LOGIC ---
+        const loadingTexts = [
+            "Menganalisis takdir kamu...",
+            "Mencocokkan frekuensi cinta...",
+            "Membaca rasi bintang jodoh...",
+            "Menghitung persentase kecocokan...",
+            "Menemukan rahasia dirimu..."
+        ];
+
+        function startLoadingProcess() {
+            goToSection('sec-loading');
+            let textIdx = 0;
+            const textElement = document.getElementById('loading-text');
+            
+            const interval = setInterval(() => {
+                textIdx = (textIdx + 1) % loadingTexts.length;
+                textElement.innerText = loadingTexts[textIdx];
+                textElement.style.animation = 'none';
+                textElement.offsetHeight; /* trigger reflow */
+                textElement.style.animation = 'pulse-glow 1s';
+            }, 800);
+
+            // Fake processing time (3.5 seconds)
+            setTimeout(() => {
+                clearInterval(interval);
+                generateResults();
+                goToSection('sec-result');
+                
+                const successSound = document.getElementById('successSound');
+                if(successSound) {
+                    successSound.volume = 0.5;
+                    successSound.play().catch(e=>console.log("Audio block"));
+                }
+            }, 3500);
+        }
+
+        function getZodiac(dateString) {
+            const date = new Date(dateString);
+            const month = date.getMonth() + 1; // 1-12
+            const day = date.getDate();
+
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "Aquarius ♒";
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "Pisces ♓";
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Aries ♈";
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Taurus ♉";
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "Gemini ♊";
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "Cancer ♋";
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "Leo ♌";
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "Virgo ♍";
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Libra ♎";
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Scorpio ♏";
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Sagittarius ♐";
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return "Capricorn ♑";
+            return "Bintang Misterius 🌟";
+        }
+
+        const specialDays = [
+            "Hari Valentine 💘", "Malam Tahun Baru 🎆", "Hari Kemerdekaan RI 🇮🇩", 
+            "Hari Hujan Deras 🌧️", "Festival Lampion 🏮", "Hari Cokelat Sedunia 🍫", 
+            "Konser Musik Favorit 🎸", "Hari Ulang Tahunmu 🎂", "Senja di Akhir Pekan 🌇"
+        ];
+
+        const funQuotes = [
+            "Jodoh itu kayak WiFi, kadang nyambung kadang putus, tapi pasti ketemu yang sinyalnya kuat!",
+            "Jangan cari yang sempurna, carilah yang bisa bikin kamu berhenti mencari.",
+            "Takdir sudah ditulis, tugasmu hanya menikmati alurnya sambil ngopi.",
+            "Cinta sejati tidak datang dari pencarian, tapi dari kecocokan hati yang tidak sengaja.",
+            "Fokus perbaiki diri, maka jodoh yang baik akan datang mengimbangi."
+        ];
+
+        function generateResults() {
+            // 1. Inisial Jodoh (Random A-Z biased by user Number)
+            const num = parseInt(currentUser.number) || Math.floor(Math.random() * 26);
+            const charCode = 65 + (num % 26); // A is 65
+            document.getElementById('res-inisial').innerText = String.fromCharCode(charCode);
+
+            // 2. Zodiak (Based on input DOB)
+            document.getElementById('res-zodiak').innerText = getZodiac(currentUser.dob);
+
+            // 3. Hari Spesial
+            const randomDay = specialDays[Math.floor(Math.random() * specialDays.length)];
+            document.getElementById('res-hari').innerText = randomDay;
+
+            // 4. Kelebihan & Kekurangan (Randomly pick 2 from user's choices)
+            // Shuffle array
+            const shuffledPlus = userTraits.plus.sort(() => 0.5 - Math.random());
+            const shuffledMinus = userTraits.minus.sort(() => 0.5 - Math.random());
+            
+            // Join top 2
+            document.getElementById('res-kelebihan').innerText = `1. ${shuffledPlus[0]}\n2. ${shuffledPlus[1]}`;
+            document.getElementById('res-kekurangan').innerText = `1. ${shuffledMinus[0]}\n2. ${shuffledMinus[1]}`;
+
+            // 5. Quote
+            document.getElementById('res-quote').innerText = funQuotes[Math.floor(Math.random() * funQuotes.length)];
+        }
+
+        // --- SHARE FEATURE ---
+        function shareResult() {
+            playClickSound();
+            const textToShare = `✨ DestinyScope Result ✨\nInisial Jodohku: ${document.getElementById('res-inisial').innerText}\nZodiak Dia: ${document.getElementById('res-zodiak').innerText}\nMomen Spesial: ${document.getElementById('res-hari').innerText}\n\nCek takdirmu di DestinyScope! 🔮`;
+            
+            // Try to copy to clipboard
+            try {
+                // Use fallback for iframe environments where navigator.clipboard might be blocked
+                const textArea = document.createElement("textarea");
+                textArea.value = textToShare;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                
+                showToast("Hasil disalin ke clipboard! Siap dipamerkan 🎉");
+            } catch (err) {
+                alert("Gagal menyalin. Screenshot aja ya bestie! 📸");
+            }
+        }
+
+        // Initialize particles on load for extra aesthetics
+        window.onload = () => {
+            // Any additional initialization can go here
+        };
+    </script>
+</body>
+</html>
